@@ -149,10 +149,10 @@
 </div>
 
 <div id="mobile" class="screen"><div class="note" style="max-width:430px">
-  <h2>افتحيها من اللابتوب</h2>
-  <p>هذي اللعبة تحتاج كيبورد وشاشة كبيرة عشان تستمتعين فيها زي ما تستاهلين.</p>
+  <h2>اللعبة ما تنلعب بالجوال</h2>
+  <p>خُصصت للّابتوب عشان تحظين بالتجربة الكاملة.</p>
   <p style="font-size:17px;color:#8A7F71">احفظي الرابط، وافتحيه من الكمبيوتر.</p>
-  <button class="btn" id="anyway" style="margin-top:22px;font-size:16px">أكمّلي على الجوال رغم ذلك</button>
+  <div id="anyway" style="margin-top:24px;font-size:14px;color:#9C9184;cursor:pointer;text-decoration:underline">أنا على لابتوب</div>
 </div></div>
 
 <div id="loading" class="screen"><div id="loadMsg">يُجهَّز العالم…</div><small id="loadSub"></small></div>
@@ -298,7 +298,8 @@ window.APP = (function(){
   setTimeout(()=>$('u').focus(),80);
 
   /* شاشة الجوال: التحكم بالكيبورد، فننبّهها بلطف بدل تجربة مكسورة */
-  const smallScreen = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || innerWidth < 900;
+  const mm = q => !!(window.matchMedia && matchMedia(q).matches);
+  const smallScreen = (mm('(pointer: coarse)') && mm('(hover: none)')) || innerWidth < 820;
   if(smallScreen){
     $('mobile').classList.add('on');
     $('anyway').addEventListener('click',()=>{ $('mobile').classList.remove('on'); setTimeout(()=>$('u').focus(),60); });
