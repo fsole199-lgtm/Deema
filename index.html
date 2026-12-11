@@ -41,6 +41,7 @@
   .shake{animation:sh .4s}
   @keyframes sh{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 
+  #mobile{background:rgba(14,12,10,.93);z-index:35}
   #loading{background:#0E0C0A;color:#C9A227;font-size:21px;z-index:30;flex-direction:column;gap:14px;text-align:center;padding:30px}
   #loading small{color:#8A7F71;font-size:15px;max-width:420px;line-height:1.8}
 
@@ -146,6 +147,13 @@
     <div class="err" id="err">الاسم أو كلمة السر غير صحيحة</div>
   </div>
 </div>
+
+<div id="mobile" class="screen"><div class="note" style="max-width:430px">
+  <h2>افتحيها من اللابتوب</h2>
+  <p>هذي اللعبة تحتاج كيبورد وشاشة كبيرة عشان تستمتعين فيها زي ما تستاهلين.</p>
+  <p style="font-size:17px;color:#8A7F71">احفظي الرابط، وافتحيه من الكمبيوتر.</p>
+  <button class="btn" id="anyway" style="margin-top:22px;font-size:16px">أكمّلي على الجوال رغم ذلك</button>
+</div></div>
 
 <div id="loading" class="screen"><div id="loadMsg">يُجهَّز العالم…</div><small id="loadSub"></small></div>
 
@@ -288,6 +296,13 @@ window.APP = (function(){
   $('go').addEventListener('click',tryLogin);
   ['u','p'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();tryLogin();} }));
   setTimeout(()=>$('u').focus(),80);
+
+  /* شاشة الجوال: التحكم بالكيبورد، فننبّهها بلطف بدل تجربة مكسورة */
+  const smallScreen = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || innerWidth < 900;
+  if(smallScreen){
+    $('mobile').classList.add('on');
+    $('anyway').addEventListener('click',()=>{ $('mobile').classList.remove('on'); setTimeout(()=>$('u').focus(),60); });
+  }
 
   api.worldReady=function(){ api.ready=true;
     if(api.pending){ api.pending=false; $('loading').classList.remove('on');
